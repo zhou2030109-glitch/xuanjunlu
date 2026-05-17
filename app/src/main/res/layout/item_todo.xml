@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:layout_marginBottom="10dp"
+  android:background="@drawable/bg_todo_row"
+  android:elevation="1dp"
+  android:orientation="vertical"
+  android:padding="18dp">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+      android:id="@+id/todo_level"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:background="@drawable/bg_chip"
+      android:paddingStart="11dp"
+      android:paddingTop="6dp"
+      android:paddingEnd="11dp"
+      android:paddingBottom="6dp"
+      android:text="近日完成"
+      android:textColor="#30302C"
+      android:textSize="12sp" />
+
+    <View
+      android:layout_width="0dp"
+      android:layout_height="1dp"
+      android:layout_weight="1" />
+
+    <TextView
+      android:id="@+id/todo_meta"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="加入于 刚刚"
+      android:textColor="#7B7A74"
+      android:textSize="12sp" />
+  </LinearLayout>
+
+  <TextView
+    android:id="@+id/todo_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="14dp"
+    android:fontFamily="sans-serif-medium"
+    android:lineSpacingExtra="4dp"
+    android:text="处理一件重要事情"
+    android:textColor="#1E1E1B"
+    android:textSize="24sp" />
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:orientation="horizontal">
+
+    <Button
+      android:id="@+id/todo_toggle_button"
+      android:layout_width="0dp"
+      android:layout_height="42dp"
+      android:layout_marginEnd="5dp"
+      android:layout_weight="1"
+      android:background="@drawable/bg_button_primary"
+      android:text="办完"
+      android:textAllCaps="false"
+      android:textColor="#FAFAF8" />
+
+    <Button
+      android:id="@+id/todo_delete_button"
+      android:layout_width="wrap_content"
+      android:layout_height="42dp"
+      android:layout_marginStart="5dp"
+      android:background="@drawable/bg_button_secondary"
+      android:minWidth="0dp"
+      android:paddingStart="18dp"
+      android:paddingEnd="18dp"
+      android:text="删除"
+      android:textAllCaps="false"
+      android:textColor="#3C3C38" />
+  </LinearLayout>
+</LinearLayout>

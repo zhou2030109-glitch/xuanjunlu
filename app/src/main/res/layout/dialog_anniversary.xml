@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  android:paddingTop="8dp">
+
+  <EditText
+    android:id="@+id/dialog_anniversary_title"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:background="@drawable/bg_input"
+    android:gravity="center_vertical"
+    android:hint="纪念日标题"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:textColor="#202020"
+    android:textColorHint="#9A9A9A" />
+
+  <Button
+    android:id="@+id/dialog_anniversary_date_button"
+    android:layout_width="match_parent"
+    android:layout_height="46dp"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_input"
+    android:gravity="start|center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:text="选择日期"
+    android:textAllCaps="false"
+    android:textColor="#242424" />
+
+  <EditText
+    android:id="@+id/dialog_anniversary_note"
+    android:layout_width="match_parent"
+    android:layout_height="112dp"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_input"
+    android:gravity="top|start"
+    android:hint="给这个日子留一句话"
+    android:inputType="textMultiLine|textCapSentences"
+    android:padding="16dp"
+    android:textColor="#202020"
+    android:textColorHint="#9A9A9A" />
+
+</LinearLayout>

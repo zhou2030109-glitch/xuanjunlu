@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>留白手账</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-root">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="brand-mark">OFFLINE JOURNAL</p>
+          <h1>留白手账</h1>
+          <p class="brand-copy">把成长、争吵、和一起出去玩的时刻，安静地留成一页。</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="open-compose-btn" class="ghost-btn" type="button">写一页</button>
+          <button id="open-library-btn" class="ghost-btn" type="button">全部记录</button>
+        </div>
+      </header>
+
+      <main class="main-stage">
+        <section class="desk-card">
+          <div class="desk-head">
+            <div class="issue-block">
+              <span class="issue-label">CURRENT PAGE</span>
+              <span id="viewer-category" class="page-badge"></span>
+            </div>
+            <div class="desk-head-right">
+              <span id="page-counter" class="page-counter"></span>
+              <button id="favorite-btn" class="plain-icon-btn" type="button" aria-label="收藏当前这一页">收藏</button>
+            </div>
+          </div>
+
+          <article id="viewer-card" class="viewer-card" hidden>
+            <div class="visual-panel">
+              <div id="viewer-image-wrap" class="viewer-image-wrap" hidden>
+                <img id="viewer-image" alt="附图">
+              </div>
+              <div id="viewer-placeholder" class="viewer-placeholder">
+                <span class="placeholder-mark">A QUIET PAGE</span>
+                <strong id="placeholder-title">留一页给自己</strong>
+                <p id="placeholder-copy">没有附图时，这一页就让文字自己呼吸。</p>
+              </div>
+            </div>
+
+            <div class="viewer-content">
+              <div class="viewer-copy">
+                <time id="viewer-date" class="viewer-date"></time>
+                <h2 id="viewer-title"></h2>
+                <p id="viewer-text"></p>
+              </div>
+
+              <div class="viewer-footer">
+                <div class="footer-meta">
+                  <span id="viewer-photo-count">0 张照片</span>
+                  <span id="viewer-updated-at">刚刚写下</span>
+                </div>
+                <p id="viewer-note" class="viewer-note"></p>
+              </div>
+            </div>
+          </article>
+
+          <div id="empty-state" class="empty-state">
+            <span class="empty-mark">NOTEBOOK IS EMPTY</span>
+            <h3>还没有内容</h3>
+            <p>先写一页，主页就会变成一本真正能翻的手账，不再是一整条往下拉的页面。</p>
+          </div>
+
+          <div class="desk-foot">
+            <button id="prev-entry-btn" class="nav-btn" type="button">上一页</button>
+            <button id="edit-active-btn" class="ghost-btn" type="button">编辑</button>
+            <button id="random-entry-btn" class="ghost-btn" type="button">随机翻页</button>
+            <button id="next-entry-btn" class="nav-btn" type="button">下一页</button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="side-block">
+            <p class="side-kicker">THIS PAGE</p>
+            <div id="side-title" class="side-title"></div>
+            <div id="side-date" class="side-date"></div>
+            <p id="side-summary" class="side-summary"></p>
+            <div class="side-actions">
+              <button id="delete-active-btn" class="text-btn danger-text" type="button">删除这一页</button>
+            </div>
+          </section>
+
+          <section class="side-block side-quote">
+            <p class="side-kicker">MARGIN NOTE</p>
+            <p class="quote-text">把情绪写下来，事情就有了边界；把好时刻写下来，幸福就不只停留在那一天。</p>
+          </section>
+
+          <section class="side-block side-pages">
+            <div class="side-pages-head">
+              <p class="side-kicker">PAGES</p>
+              <span id="favorite-count" class="mini-data">0 页收藏</span>
+            </div>
+            <div id="entry-dots" class="entry-dots"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <section class="overlay" id="compose-panel" hidden>
+      <div class="overlay-backdrop" data-close="compose"></div>
+      <div class="overlay-sheet">
+        <div class="overlay-head">
+          <div>
+            <p class="brand-mark">WRITE</p>
+            <h2 id="form-title">写一页新记录</h2>
+          </div>
+          <div class="overlay-head-actions">
+            <button id="reset-btn" class="text-btn" type="button">重置</button>
+            <button id="close-compose-btn" class="text-btn" type="button">关闭</button>
+          </div>
+        </div>
+
+        <form id="entry-form" class="entry-form">
+          <input id="entry-id" type="hidden">
+
+          <div class="category-tabs">
+            <label class="category-tab">
+              <input type="radio" name="entry-category" value="growth" checked>
+              <span>成长</span>
+            </label>
+            <label class="category-tab">
+              <input type="radio" name="entry-category" value="conflict">
+              <span>吵架</span>
+            </label>
+            <label class="category-tab">
+              <input type="radio" name="entry-category" value="outing">
+              <span>一起出去玩</span>
+            </label>
+            <label class="category-tab">
+              <input type="radio" name="entry-category" value="daily">
+              <span>日常</span>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label class="paper-field">
+              <span>日期</span>
+              <input id="entry-date" type="date" required>
+            </label>
+
+            <label class="paper-field">
+              <span>标题</span>
+              <input id="entry-title" type="text" maxlength="80" placeholder="给这一页起个名字">
+            </label>
+          </div>
+
+          <label class="paper-field paper-field-large">
+            <span>内容</span>
+            <textarea id="entry-content" rows="10" maxlength="5000" placeholder="写下你的成长、反思、或者今天值得记住的时刻"></textarea>
+          </label>
+
+          <section class="photo-block">
+            <div class="photo-block-head">
+              <span>图片</span>
+              <label class="attach-btn" for="entry-images">选择图片</label>
+            </div>
+            <input id="entry-images" type="file" accept="image/*" multiple>
+            <div id="image-preview" class="image-preview"></div>
+          </section>
+
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">保存这一页</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="overlay" id="library-panel" hidden>
+      <div class="overlay-backdrop" data-close="library"></div>
+      <div class="overlay-sheet library-sheet">
+        <div class="overlay-head">
+          <div>
+            <p class="brand-mark">LIBRARY</p>
+            <h2>全部记录</h2>
+          </div>
+          <div class="overlay-head-actions">
+            <button id="export-btn" class="ghost-btn" type="button">导出</button>
+            <label class="ghost-btn" for="import-file">导入</label>
+            <input id="import-file" type="file" accept="application/json">
+            <button id="close-library-btn" class="text-btn" type="button">关闭</button>
+          </div>
+        </div>
+
+        <div class="library-tools">
+          <div class="filter-row" id="filter-bar">
+            <button class="filter-chip is-active" data-filter="all" type="button">全部</button>
+            <button class="filter-chip" data-filter="growth" type="button">成长</button>
+            <button class="filter-chip" data-filter="conflict" type="button">吵架</button>
+            <button class="filter-chip" data-filter="outing" type="button">一起出去玩</button>
+            <button class="filter-chip" data-filter="daily" type="button">日常</button>
+            <button class="filter-chip" data-filter="favorite" type="button">收藏</button>
+          </div>
+
+          <label class="search-box">
+            <input id="search-input" type="search" placeholder="搜索标题或内容">
+          </label>
+        </div>
+
+        <div id="entry-list" class="library-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <template id="entry-card-template">
+    <button class="library-item" type="button">
+      <div class="library-item-main">
+        <div class="library-item-topline">
+          <span class="library-item-category"></span>
+          <span class="library-item-favorite" hidden>收藏</span>
+        </div>
+        <h3 class="library-item-title"></h3>
+        <p class="library-item-text"></p>
+      </div>
+      <time class="library-item-date"></time>
+    </button>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>

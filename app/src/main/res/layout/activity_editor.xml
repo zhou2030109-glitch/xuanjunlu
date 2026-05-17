@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:orientation="vertical"
+  android:paddingStart="16dp"
+  android:paddingTop="18dp"
+  android:paddingEnd="16dp"
+  android:paddingBottom="16dp">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+      android:id="@+id/editor_heading"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:fontFamily="serif"
+      android:text="@string/editor_title_new"
+      android:textColor="#202020"
+      android:textSize="30sp"
+      android:textStyle="bold" />
+
+    <Button
+      android:id="@+id/cancel_button"
+      android:layout_width="wrap_content"
+      android:layout_height="42dp"
+      android:layout_marginEnd="8dp"
+      android:background="@drawable/bg_button_secondary"
+      android:minWidth="0dp"
+      android:paddingStart="16dp"
+      android:paddingEnd="16dp"
+      android:text="返回"
+      android:textAllCaps="false"
+      android:textColor="#2E2E2E" />
+
+    <Button
+      android:id="@+id/delete_button"
+      android:layout_width="wrap_content"
+      android:layout_height="42dp"
+      android:layout_marginEnd="8dp"
+      android:background="@drawable/bg_button_secondary"
+      android:minWidth="0dp"
+      android:paddingStart="16dp"
+      android:paddingEnd="16dp"
+      android:text="删除"
+      android:textAllCaps="false"
+      android:textColor="#4A4A4A"
+      android:visibility="gone" />
+
+    <Button
+      android:id="@+id/save_button"
+      android:layout_width="wrap_content"
+      android:layout_height="42dp"
+      android:background="@drawable/bg_button_primary"
+      android:minWidth="0dp"
+      android:paddingStart="18dp"
+      android:paddingEnd="18dp"
+      android:text="保存"
+      android:textAllCaps="false"
+      android:textColor="#FAFAF8"
+      android:textStyle="bold" />
+  </LinearLayout>
+
+  <ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_marginTop="16dp"
+    android:layout_weight="1"
+    android:overScrollMode="never">
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@drawable/bg_surface_card"
+      android:orientation="vertical"
+      android:padding="18dp">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="分类"
+        android:textColor="#737373"
+        android:textSize="13sp" />
+
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+          android:id="@+id/category_growth"
+          android:layout_width="0dp"
+          android:layout_height="42dp"
+          android:layout_marginEnd="6dp"
+          android:layout_weight="1"
+          android:background="@drawable/bg_chip_selected"
+          android:text="成长"
+          android:textAllCaps="false"
+          android:textColor="#1F1F1F" />
+
+        <Button
+          android:id="@+id/category_conflict"
+          android:layout_width="0dp"
+          android:layout_height="42dp"
+          android:layout_marginStart="6dp"
+          android:layout_weight="1"
+          android:background="@drawable/bg_chip_unselected"
+          android:text="吵架"
+          android:textAllCaps="false"
+          android:textColor="#707070" />
+      </LinearLayout>
+
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+          android:id="@+id/category_outing"
+          android:layout_width="0dp"
+          android:layout_height="42dp"
+          android:layout_marginEnd="6dp"
+          android:layout_weight="1"
+          android:background="@drawable/bg_chip_unselected"
+          android:text="一起出去玩"
+          android:textAllCaps="false"
+          android:textColor="#707070" />
+
+        <Button
+          android:id="@+id/category_daily"
+          android:layout_width="0dp"
+          android:layout_height="42dp"
+          android:layout_marginStart="6dp"
+          android:layout_weight="1"
+          android:background="@drawable/bg_chip_unselected"
+          android:text="日常"
+          android:textAllCaps="false"
+          android:textColor="#707070" />
+      </LinearLayout>
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="日期"
+        android:textColor="#737373"
+        android:textSize="13sp" />
+
+      <Button
+        android:id="@+id/date_button"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_input"
+        android:gravity="start|center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="2026 年 4 月 8 日"
+        android:textAllCaps="false"
+        android:textColor="#242424" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="标题"
+        android:textColor="#737373"
+        android:textSize="13sp" />
+
+      <EditText
+        android:id="@+id/title_input"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_input"
+        android:gravity="center_vertical"
+        android:hint="给这一页起个名字"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="#202020"
+        android:textColorHint="#9A9A9A" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="内容"
+        android:textColor="#737373"
+        android:textSize="13sp" />
+
+      <EditText
+        android:id="@+id/content_input"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_input"
+        android:gravity="top|start"
+        android:hint="写下这一页"
+        android:inputType="textMultiLine|textCapSentences"
+        android:padding="16dp"
+        android:textColor="#202020"
+        android:textColorHint="#9A9A9A" />
+
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:text="图片"
+          android:textColor="#737373"
+          android:textSize="13sp" />
+
+        <TextView
+          android:id="@+id/image_count_text"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="0 张"
+          android:textColor="#8A8A8A"
+          android:textSize="12sp" />
+      </LinearLayout>
+
+      <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_placeholder">
+
+        <ImageView
+          android:id="@+id/image_preview"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:scaleType="centerCrop"
+          android:visibility="gone" />
+
+        <LinearLayout
+          android:id="@+id/image_placeholder"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:gravity="center"
+          android:orientation="vertical">
+
+          <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="还没有附图"
+            android:textColor="#848484"
+            android:textSize="14sp" />
+
+          <TextView
+            android:id="@+id/image_tip_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="这一页现在可以放多张图片"
+            android:textColor="#9A9A9A"
+            android:textSize="12sp" />
+        </LinearLayout>
+      </FrameLayout>
+
+      <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+          android:id="@+id/image_strip"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:orientation="horizontal" />
+      </HorizontalScrollView>
+
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+          android:id="@+id/pick_image_button"
+          android:layout_width="0dp"
+          android:layout_height="44dp"
+          android:layout_marginEnd="6dp"
+          android:layout_weight="1"
+          android:background="@drawable/bg_button_secondary"
+          android:text="添加图片"
+          android:textAllCaps="false"
+          android:textColor="#2E2E2E" />
+
+        <Button
+          android:id="@+id/remove_image_button"
+          android:layout_width="0dp"
+          android:layout_height="44dp"
+          android:layout_marginStart="6dp"
+          android:layout_weight="1"
+          android:background="@drawable/bg_button_secondary"
+          android:text="清空图片"
+          android:textAllCaps="false"
+          android:textColor="#2E2E2E" />
+      </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
+
+</LinearLayout>

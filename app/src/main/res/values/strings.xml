@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">玄君录</string>
+  <string name="editor_title_new">写一页</string>
+  <string name="editor_title_edit">修改这一页</string>
+  <string name="library_title">记录册</string>
+  <string name="stats_title">轨迹页</string>
+  <string name="main_subtitle">把成长、争吵后的反思，和一起出去玩的好时刻，安静留成一页。</string>
+  <string name="widget_title">玄君录小组件</string>
+</resources>

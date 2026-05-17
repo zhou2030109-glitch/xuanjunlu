@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <application
+    android:allowBackup="true"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:fullBackupContent="@xml/backup_rules"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/app_name"
+    android:roundIcon="@mipmap/ic_launcher_round"
+    android:supportsRtl="true"
+    android:theme="@style/Theme.GrowthJournalLocal">
+    <receiver
+      android:name=".JournalWidgetProvider"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/journal_widget_info" />
+    </receiver>
+    <activity
+      android:name=".JournalHomeActivity"
+      android:exported="false" />
+    <activity
+      android:name=".TodoActivity"
+      android:exported="false" />
+    <activity
+      android:name=".AnniversaryActivity"
+      android:exported="false" />
+    <activity
+      android:name=".StatsActivity"
+      android:exported="false" />
+    <activity
+      android:name=".LibraryActivity"
+      android:exported="false" />
+    <activity
+      android:name=".EntryDetailActivity"
+      android:exported="false" />
+    <activity
+      android:name=".EditorActivity"
+      android:exported="false" />
+    <activity
+      android:name=".MainActivity"
+      android:exported="true"
+      android:theme="@style/Theme.GrowthJournalLocal.Launch">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+
+</manifest>
